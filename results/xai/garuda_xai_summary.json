@@ -14,9 +14,9 @@
             "anomaly_score",
             "spatial_signal"
         ],
-        "predicted_high_risk":1682,
-        "mean_probability":0.4883361459,
-        "max_probability":0.9209163785,
-        "min_probability":0.0099664759
+        "predicted_high_risk":1971,
+        "mean_probability":0.4886210263,
+        "max_probability":0.8810210824,
+        "min_probability":0.0381747186
     }
 ]

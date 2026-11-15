@@ -82,3 +82,37 @@ Review_2/
 
 # Duplicate final-result copies
 results/*_FINAL.csv
+# Local backups
+*_pre_redesign_*/
+*_pre_dashboard_*
+results_backup*/
+ablation_script_backup*
+erslenovoDesktopGaruda*
+
+# Private research drafts
+GARUDA_AI_Novelty_Revised_Draft*.docx
+
+# Private review material
+Review_2/
+Review_3/
+
+# Local environments
+.venv/
+node_modules/
+
+# GARUDA local backups
+*_pre_redesign_*/
+*_pre_dashboard_*
+results_backup*/
+ablation_script_backup*
+erslenovoDesktopGaruda*
+
+# Private research draft
+GARUDA_AI_Novelty_Revised_Draft*.docx
+
+# Internal reviews
+Review_2/
+Review_3/
+
+# Generated frontend build
+frontend/dist/

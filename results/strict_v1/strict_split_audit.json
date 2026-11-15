@@ -16,12 +16,12 @@
   "test_target_date_start": "2025-03-08",
   "test_target_date_end": "2025-03-24",
   "train_target_distribution": {
-    "0": 16153,
-    "1": 1383
+    "0": 10947,
+    "1": 6589
   },
   "test_target_distribution": {
-    "0": 4283,
-    "1": 375
+    "0": 2837,
+    "1": 1821
   },
   "shared_target_dates": 0,
   "coordinate_missing_rows_in_engineered_data": 0,

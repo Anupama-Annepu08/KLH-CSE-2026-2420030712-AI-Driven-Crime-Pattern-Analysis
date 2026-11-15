@@ -1147,3 +1147,7 @@ def predict_crime_risk(
                 SPATIAL_MODEL is not None
         }
     }
+
+# Additional read-only routes for the redesigned dashboard
+from api.dashboard_routes import build_router
+app.include_router(build_router(load_chicago_data, BASE_DIR))

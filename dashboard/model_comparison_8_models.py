@@ -143,7 +143,7 @@ def load_and_engineer_data():
 
     print("\n")
     print("=" * 90)
-    print("GARUDA AI — 8-MODEL COMPARISON EXPERIMENT")
+    print("GARUDA AI â€” 8-MODEL COMPARISON EXPERIMENT")
     print("=" * 90)
 
     print("\nLoading Chicago crime dataset...")
@@ -254,46 +254,55 @@ def load_and_engineer_data():
     )
 
     # --------------------------------------------------------
-    # Attach beat-level coordinates ROBUSTLY
-    # --------------------------------------------------------
+    # Attach representative beat-level coordinates
+    # using one median coordinate pair per beat.
 
     if "beat" not in df.columns:
         raise ValueError(
             "Feature engineering removed the required 'beat' column."
         )
 
-    df["__beat_key"] = (
-        df["beat"]
-        .astype("string")
-        .str.strip()
+    if spatial_source is None or spatial_source.empty:
+        raise ValueError("Beat-level spatial references are unavailable.")
+
+    df["__beat_key"] = df["beat"].astype("string").str.strip()
+
+    if spatial_source["beat_key"].duplicated().any():
+        raise ValueError("Duplicate beat keys in spatial reference table.")
+
+    df = df.drop(
+        columns=["avg_latitude", "avg_longitude"],
+        errors="ignore"
     )
 
-    # Preserve daily coordinates created by feature engineering.
-    # Missing values are handled later using training-only references.
-    for column in ["avg_latitude", "avg_longitude"]:
-        if column not in df.columns:
-            df[column] = np.nan
-        else:
-            df[column] = pd.to_numeric(df[column], errors="coerce")
+    df = df.merge(
+        spatial_source.rename(columns={"beat_key": "__beat_key"}),
+        on="__beat_key",
+        how="left",
+        validate="many_to_one"
+    )
 
     coordinate_count = int(
-        df[["avg_latitude", "avg_longitude"]]
-        .notna()
-        .all(axis=1)
-        .sum()
+        df[["avg_latitude", "avg_longitude"]].notna().all(axis=1).sum()
+    )
+
+    unmatched_beats = int(
+        df.loc[
+            df["avg_latitude"].isna() | df["avg_longitude"].isna(),
+            "__beat_key"
+        ].nunique()
     )
 
     print(
-        "Spatial attachment diagnostics: "
-        f"{coordinate_count:,}/{len(df):,} rows have valid coordinates"
+        "Beat-level spatial attachment: "
+        f"{coordinate_count:,}/{len(df):,} rows have valid coordinates; "
+        f"{unmatched_beats:,} unmatched beat IDs."
     )
 
     if coordinate_count == 0:
         raise ValueError(
-            "Beat-level coordinates were not attached to the engineered "
-            "dataset. Check the beat values in the raw dataset."
+            "No engineered rows matched the beat-level spatial references."
         )
-
     print(
         f"Engineered dataset shape: {df.shape}"
     )
@@ -465,14 +474,14 @@ def prepare_common_cohort(df):
     print("\nTraining period:")
     print(
         train_data["crime_date"].min(),
-        "→",
+        "â†’",
         train_data["crime_date"].max()
     )
 
     print("\nTesting period:")
     print(
         test_data["crime_date"].min(),
-        "→",
+        "â†’",
         test_data["crime_date"].max()
     )
 
@@ -503,7 +512,7 @@ def prepare_common_cohort(df):
         )
 
     print(
-        "\n✓ Chronological evaluation cohort validated."
+        "\nâœ“ Chronological evaluation cohort validated."
     )
 
     return train_data, test_data
@@ -1435,7 +1444,7 @@ def run_garuda_hybrid(
 
     print("\n")
     print("=" * 90)
-    print("GARUDA HYBRID — PROPOSED MODEL")
+    print("GARUDA HYBRID â€” PROPOSED MODEL")
     print("=" * 90)
 
     train_garuda = train_data.copy()
@@ -2065,7 +2074,7 @@ def create_metric_chart(
         )
 
         plt.title(
-            f"8-Model Comparison — {metric}"
+            f"8-Model Comparison â€” {metric}"
         )
 
         plt.ylabel(
@@ -2142,7 +2151,7 @@ def print_final_table(
 
     print("\n")
     print("=" * 150)
-    print("GARUDA AI — FINAL 8-MODEL COMPARISON")
+    print("GARUDA AI â€” FINAL 8-MODEL COMPARISON")
     print("=" * 150)
 
     print(
@@ -2329,4 +2338,5 @@ def main():
 if __name__ == "__main__":
 
     main()
+
 
